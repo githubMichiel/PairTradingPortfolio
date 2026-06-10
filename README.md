@@ -1,5 +1,5 @@
 README:
-- A Premium subscription on massive.org and an API KEY is needed to be able to run prices.py as its paid high frequency data. 
+- A Premium subscription on massive.org and an API KEY is needed to be able to run prices.py as its paid minute data. 
 
 - I recommend skipping steps 1 through 4 of the run the backtest and instead directly download all of the csv files and immediately run pairs_portfolio_backtest.py.
 
