@@ -32,15 +32,20 @@ class Backtester:
 
         portfolio = Portfolio(initial_capital, size_fraction)
         pairs = self.create_pairs()
+        price_arrays = {
+            ticker: self.prices[ticker].to_numpy()
+            for pair in pairs
+            for ticker in (pair.ticker_y, pair.ticker_x)
+        }
 
-        for t, date in enumerate(self.dates):
+        for t, _ in enumerate(self.dates):
             daily_pnl = 0
             is_last_day = (t == len(self.dates) - 1)
 
             for pair in pairs:
 
-                price_y = self.prices.loc[date, pair.ticker_y]
-                price_x = self.prices.loc[date, pair.ticker_x]
+                price_y = price_arrays[pair.ticker_y][t]
+                price_x = price_arrays[pair.ticker_x][t]
 
                 old_spread = pair.current_spread
                 pair.update_spread(price_y, price_x)
